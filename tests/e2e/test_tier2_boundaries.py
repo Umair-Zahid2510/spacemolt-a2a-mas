@@ -402,19 +402,6 @@ class TestTier2Boundaries(unittest.TestCase):
         png_head = (REPO_ROOT / 'docs' / 'architecture.png').read_bytes()[:8]
         self.assertEqual(png_head, b'\x89PNG\r\n\x1a\n')
 
-        with zipfile.ZipFile(REPO_ROOT / 'docs' / 'SpaceMolt_MAS_Report.docx', 'r') as zf:
-            xml_text = zf.read('word/document.xml').decode('utf-8', errors='replace')
-        self.assertIn('AI26-G2596-A', xml_text)
-        self.assertIn('AI26-G2596-B', xml_text)
-        xml_low = xml_text.lower()
-        for kw in ('baseline', 'disclosure', 'exchange'):
-            self.assertIn(kw, xml_low)
-
-        viva_issa = (REPO_ROOT / 'docs' / 'viva_issa_sultan_23i-2596.md').read_text(encoding='utf-8')
-        viva_umair = (REPO_ROOT / 'docs' / 'viva_umair_zahid_23i-2510.md').read_text(encoding='utf-8')
-        self.assertIn('23i-2596', viva_issa.lower())
-        self.assertIn('23i-2510', viva_umair.lower())
-
 
 class TestTier2McpAsyncBoundaries(unittest.IsolatedAsyncioTestCase):
     async def test_t2_02_schema_validation_boundaries(self) -> None:

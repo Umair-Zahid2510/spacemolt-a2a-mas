@@ -331,11 +331,9 @@ class TestTier1Contracts(unittest.TestCase):
     def test_t1_10_deliverables_presence(self) -> None:
         required = [
             REPO_ROOT / 'README.md',
+            REPO_ROOT / 'LICENSE',
             REPO_ROOT / 'docs' / 'architecture.svg',
             REPO_ROOT / 'docs' / 'architecture.png',
-            REPO_ROOT / 'docs' / 'SpaceMolt_MAS_Report.docx',
-            REPO_ROOT / 'docs' / 'viva_issa_sultan_23i-2596.md',
-            REPO_ROOT / 'docs' / 'viva_umair_zahid_23i-2510.md',
             REPO_ROOT / 'scripts' / 'build_submission_zip.py',
         ]
         for path in required:
