@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="980" height="560" fill="#f8fafc"/>
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">
+    SpaceMolt Autonomous Multi-Agent System Architecture (Group AI26-G2596)
+  </text>
+
+  <!-- Coordinator Process -->
+  <rect x="40" y="65" width="380" height="190" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="230" y="90" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">
+    Process 1: Coordinator / Planner (mas.coordinator)
+  </text>
+  <text x="58" y="116" font-size="12" fill="#1e293b">- Fresh Observation Collector (max age &lt;= 90s)</text>
+  <text x="58" y="138" font-size="12" fill="#1e293b">- Live Competition Scorer (scripts/platform_score.py)</text>
+  <text x="58" y="160" font-size="12" fill="#1e293b">- Groq LLM Planner (openai/gpt-oss-20b + budget.py)</text>
+  <text x="58" y="182" font-size="12" fill="#1e293b">- Deterministic Safety Validator (9 config safety_limits)</text>
+  <text x="58" y="204" font-size="12" fill="#1e293b">- Rule-Based Fallback Planner (0-token resilience)</text>
+  <text x="58" y="226" font-size="12" fill="#1e293b">- A2A v1 JSON-RPC Client (async send + get_task poll)</text>
+
+  <!-- Miner Worker Process -->
+  <rect x="530" y="65" width="410" height="125" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="735" y="90" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">
+    Process 2: Miner Worker (mas.worker --role miner :9101)
+  </text>
+  <text x="548" y="115" font-size="12" fill="#1e293b">- A2A v1 Server + Durable SqliteTaskStore</text>
+  <text x="548" y="137" font-size="12" fill="#1e293b">- Skills: survey_site, mine_batch (home belt commerce_fields)</text>
+  <text x="548" y="159" font-size="12" fill="#1e293b">- Startup Resume + Unresolved Action Reconciliation</text>
+
+  <!-- Trader Worker Process -->
+  <rect x="530" y="210" width="410" height="135" rx="8" fill="#fefce8" stroke="#a16207" stroke-width="2"/>
+  <text x="735" y="235" text-anchor="middle" font-size="15" font-weight="bold" fill="#713f12">
+    Process 3: Trader Worker (mas.worker --role trader :9102)
+  </text>
+  <text x="548" y="260" font-size="12" fill="#1e293b">- A2A v1 Server + Durable SqliteTaskStore</text>
+  <text x="548" y="282" font-size="12" fill="#1e293b">- Skills: scan_market, accept_missions, buy_items, sell_items</text>
+  <text x="548" y="304" font-size="12" fill="#1e293b">- Skill: complete_missions (32-hex mission_id deduplication)</text>
+  <text x="548" y="326" font-size="12" fill="#1e293b">- Startup Resume + Unresolved Action Reconciliation</text>
+
+  <!-- Shared SQLite Memory -->
+  <rect x="40" y="310" width="380" height="210" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <text x="230" y="335" text-anchor="middle" font-size="15" font-weight="bold" fill="#4c1d95">
+    Shared Durable Memory: SQLite WAL (mas/store.py)
+  </text>
+  <text x="58" y="360" font-size="12" fill="#1e293b">- tasks: coordinator assignments + UNIQUE(idem_key)</text>
+  <text x="58" y="380" font-size="12" fill="#1e293b">- a2a_tasks: serialized A2A Task protobuf states</text>
+  <text x="58" y="400" font-size="12" fill="#1e293b">- actions: write-ahead MCP mutation journal (intent/confirmed)</text>
+  <text x="58" y="420" font-size="12" fill="#1e293b">- missions: accepted &amp; completed 32-hex mission_id ledger</text>
+  <text x="58" y="440" font-size="12" fill="#1e293b">- observations &amp; plans: timestamped state + LLM rationale</text>
+  <text x="58" y="460" font-size="12" fill="#1e293b">- events + logs/budget.sqlite3 + logs/events.jsonl (scrubbed)</text>
+  <text x="58" y="485" font-size="12" font-weight="bold" fill="#4c1d95">Separate DBs: mas_practice.db vs mas_graded.db</text>
+
+  <!-- Authenticated MCP v2 Gateway & Live Game Server -->
+  <rect x="530" y="375" width="410" height="145" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+  <text x="735" y="400" text-anchor="middle" font-size="15" font-weight="bold" fill="#881337">
+    Authenticated SpaceMolt MCP v2 Gateway (mas/mcp_gateway.py)
+  </text>
+  <text x="548" y="424" font-size="12" fill="#1e293b">- Endpoint: https://game.spacemolt.com/mcp/v2 (StreamableHTTP)</text>
+  <text x="548" y="444" font-size="12" fill="#1e293b">- initialize() + list_tools() discovery + JSON schema validation</text>
+  <text x="548" y="464" font-size="12" fill="#1e293b">- Windows Credential Manager keyring login + auto-relogin</text>
+  <text x="548" y="484" font-size="12" fill="#1e293b">- 600s travel/jump read timeouts + transient backoff retries</text>
+  <text x="548" y="504" font-size="12" fill="#1e293b">- Pilots: AI26-G2596-A &amp; AI26-G2596-B (graded) | PA &amp; PB (practice)</text>
+
+  <!-- Arrows -->
+  <line x1="420" y1="125" x2="528" y2="125" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="474" y="117" text-anchor="middle" font-size="11" fill="#0f172a">A2A JSON-RPC</text>
+
+  <line x1="420" y1="220" x2="528" y2="255" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="474" y="230" text-anchor="middle" font-size="11" fill="#0f172a">A2A JSON-RPC</text>
+
+  <line x1="230" y1="255" x2="230" y2="308" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="530" y1="165" x2="422" y2="350" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="530" y1="310" x2="422" y2="390" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <line x1="735" y1="190" x2="735" y2="373" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="700" y1="345" x2="700" y2="373" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>
+

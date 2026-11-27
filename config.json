@@ -1,0 +1,38 @@
+{
+  "group_id": "AI26-G2596",
+  "members": ["Issa Sultan (23i-2596)", "Umair Zahid (23i-2510)"],
+  "department": "DS",
+  "starting_empire": "nebula",
+  "graded_pilots": ["AI26-G2596-A", "AI26-G2596-B"],
+  "practice_pilots": ["AI26-G2596-PA", "AI26-G2596-PB"],
+  "keyring_vault": "spacemolt-course-test",
+  "mcp_endpoint": "https://game.spacemolt.com/mcp/v2",
+  "llm_model": "openai/gpt-oss-20b",
+  "home": {"system": "haven", "station_poi": "grand_exchange", "base_id": "grand_exchange_station", "belt_poi": "commerce_fields"},
+  "agents": {
+    "miner":  {"port": 9101, "name": "Resource Agent (miner)"},
+    "trader": {"port": 9102, "name": "Trading and Logistics Agent"}
+  },
+  "objective": "Grow both pilots' public Service Record to the course targets with genuine mining, missions and exchange trades, while keeping spending and travel low.",
+  "targets": {"credits_earned": 2000, "ore_mined": 30, "trades": 1, "systems_explored": 2},
+  "safety_limits": {
+    "max_credits_spent_total": 1200,
+    "max_distance_total_au": 1400,
+    "max_unit_buy_price": 40,
+    "max_single_purchase_credits": 300,
+    "min_fuel_reserve": 20,
+    "allow_combat": false,
+    "allow_transfers_between_pilots": false,
+    "allow_smuggling_missions": false,
+    "max_jumps_per_pilot": 2
+  },
+  "llm_budget": {
+    "max_requests": 300,
+    "max_tokens": 250000,
+    "max_requests_per_60s": 2,
+    "planner_max_completion_tokens": 900,
+    "min_seconds_between_plans": 150
+  },
+  "assessed_runtime_hours_cap": 8,
+  "observation_max_age_seconds": 90
+}

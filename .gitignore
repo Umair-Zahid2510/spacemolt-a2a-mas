@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.db
+*.sqlite*
+credentials*
+*.log
+logs/
+test_m2_parsers_gateway.py
+llm_usage_summary.json
+baseline_metrics.json
+events.jsonl
